@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>Đề Ôn Tập Cuối Kì 1 – Toán 12 | Thầy Trình Toán</title>
+<style>
+  :root {
+    --primary: #14532d; --primary-dark: #052e16; --primary-soft: #dcfce7;
+    --accent: #eab308; --accent-soft: #fef9c3;
+    --hero-grad: linear-gradient(135deg, #052e16 0%, #166534 55%, #0f766e 100%);
+    --page-bg: #f0fdf4; --green: #15803d; --green-bg: #f0fdf4; --green-border: #86efac;
+    --red: #dc2626; --red-bg: #fef2f2; --red-border: #fca5a5; --amber: #d97706;
+    --slate-900: #0f172a; --slate-700: #334155; --slate-500: #64748b;
+    --slate-200: #e2e8f0; --slate-100: #f1f5f9; --white: #ffffff;
+    --safe-top: env(safe-area-inset-top, 0px); --safe-right: env(safe-area-inset-right, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px); --safe-left: env(safe-area-inset-left, 0px);
+  }
+  body[data-theme="space"] { --primary: #312e81; --primary-dark: #1e1b4b; --primary-soft: #eef2ff; --accent: #06b6d4; --accent-soft: #cffafe; --hero-grad: linear-gradient(135deg, #0f172a 0%, #312e81 52%, #0e7490 100%); --page-bg: #eef2ff; }
+  body[data-theme="ocean"] { --primary: #0f4c75; --primary-dark: #082f49; --primary-soft: #e0f2fe; --accent: #14b8a6; --accent-soft: #ccfbf1; --hero-grad: linear-gradient(135deg, #082f49 0%, #0f4c75 55%, #0d9488 100%); --page-bg: #f0f9ff; }
+  body[data-theme="jungle"] { --primary: #14532d; --primary-dark: #052e16; --primary-soft: #dcfce7; --accent: #eab308; --accent-soft: #fef9c3; --hero-grad: linear-gradient(135deg, #052e16 0%, #166534 55%, #0f766e 100%); --page-bg: #f0fdf4; }
+  body[data-theme="cyber"] { --primary: #1e293b; --primary-dark: #0f172a; --primary-soft: #eff6ff; --accent: #10b981; --accent-soft: #d1fae5; --hero-grad: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #059669 100%); --page-bg: #f1f5f9; }
+  body[data-theme="kingdom"] { --primary: #1b365d; --primary-dark: #0f1f38; --primary-soft: #eef3f9; --accent: #d97706; --accent-soft: #fef3c7; --hero-grad: linear-gradient(135deg, #172554 0%, #1e3a8a 52%, #92400e 100%); --page-bg: #f8fafc; }
+  body[data-theme="desert"] { --primary: #9a3412; --primary-dark: #7c2d12; --primary-soft: #ffedd5; --accent: #eab308; --accent-soft: #fef9c3; --hero-grad: linear-gradient(135deg, #7c2d12 0%, #b45309 55%, #d97706 100%); --page-bg: #fffbeb; }
+  body[data-theme="arctic"] { --primary: #0369a1; --primary-dark: #0c4a6e; --primary-soft: #e0f2fe; --accent: #38bdf8; --accent-soft: #f0f9ff; --hero-grad: linear-gradient(135deg, #0c4a6e 0%, #0369a1 55%, #38bdf8 100%); --page-bg: #f8fafc; }
+  body[data-theme="laboratory"] { --primary: #4c1d95; --primary-dark: #2e1065; --primary-soft: #ede9fe; --accent: #14b8a6; --accent-soft: #ccfbf1; --hero-grad: linear-gradient(135deg, #2e1065 0%, #4c1d95 55%, #0f766e 100%); --page-bg: #f5f3ff; }
+
+  *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--page-bg); color: var(--slate-900);
+    font-family: 'Times New Roman', Times, serif; font-size: 17px; line-height: 1.55;
+    min-height: 100vh; min-height: 100dvh; overflow-x: hidden;
+  }
+  button, .opt-btn, .tf-btn, .btn-hint, .btn-view-sol, .filter-tab, .q-nav-btn, .hud-btn, .gate-submit-btn, .big-submit-btn, .btn-download-img, .modal-btn { touch-action: manipulation; }
+  .hidden-section { display: none !important; }
+  .ui-font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+
+  .gate-screen {
+    position: fixed; inset: 0; z-index: 9999; background: var(--hero-grad);
+    display: flex; align-items: center; justify-content: center;
+    padding: calc(18px + var(--safe-top)) calc(18px + var(--safe-right)) calc(18px + var(--safe-bottom)) calc(18px + var(--safe-left));
+    min-height: 100vh; min-height: 100dvh; overflow-y: auto; font-family: -apple-system, sans-serif;
+  }
+  .gate-card {
+    background: var(--white); width: 100%; max-width: 460px; border-radius: 20px;
+    padding: 24px 22px; box-shadow: 0 24px 56px rgba(0,0,0,0.34); border-top: 6px solid var(--accent); text-align: center;
+  }
+  .field-group { text-align: left; margin-bottom: 12px; }
+  .field-label { display: block; font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 5px; }
+  .gate-input-wrap { position: relative; }
+  .gate-input {
+    width: 100%; padding: 10px 13px; border-radius: 10px; border: 2px solid #cbd5e1;
+    font-size: 16px; font-weight: 600; color: var(--slate-900); outline: none; background: #fff;
+  }
+  .gate-input.pwd-input { padding-right: 42px; text-align: center; letter-spacing: 1.5px; color: var(--primary); }
+  .gate-input.err-border { border-color: var(--red); background: var(--red-bg); }
+  .pwd-toggle-btn {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; cursor: pointer; font-size: 17px; padding: 4px;
+  }
+  .gate-error { display: none; background: var(--red-bg); border: 1px solid var(--red-border); color: #991b1b; border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+  .gate-error.visible { display: block; }
+  .gate-submit-btn {
+    width: 100%; padding: 12px 18px; border: none; border-radius: 12px; background: var(--hero-grad);
+    color: #fff; font-size: 16px; font-weight: 800; cursor: pointer;
+  }
+
+  .watermark-layer {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .watermark-text {
+    font-size: clamp(36px, 7vw, 82px); font-weight: 700; letter-spacing: 5px;
+    color: rgba(20, 83, 45, 0.05); transform: rotate(-32deg); white-space: nowrap; user-select: none;
+  }
+
+  .hud-bar {
+    position: sticky; top: 0; z-index: 100; background: var(--hero-grad); color: #fff;
+    border-bottom: 3px solid var(--accent); padding-top: var(--safe-top); font-family: -apple-system, sans-serif;
+  }
+  .hud-inner { max-width: 1120px; margin: 0 auto; padding: 8px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .hud-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+  .stat-pill { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24); border-radius: 10px; padding: 4px 10px; display: flex; flex-direction: column; min-width: 82px; }
+  .stat-label { font-size: 10px; text-transform: uppercase; color: #e2e8f0; }
+  .stat-val { font-size: 14.5px; font-weight: 800; color: #fff; }
+  .stat-val.accent-gold { color: #fde047; }
+  .stat-val.accent-mint { color: #86efac; }
+  .progress-track { width: 100%; height: 6px; background: rgba(255,255,255,0.22); border-radius: 99px; overflow: hidden; margin-top: 3px; }
+  .progress-fill { height: 100%; width: 0%; background: #fde047; transition: width 0.3s; }
+  .hud-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .hud-select {
+    border: 1px solid rgba(255,255,255,0.32); background: rgba(15,23,42,0.55); color: #fff;
+    font-size: 12px; font-weight: 700; padding: 6px 8px; border-radius: 9px; cursor: pointer;
+  }
+  .hud-btn {
+    border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.15); color: #fff;
+    font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 9px; cursor: pointer;
+  }
+  .hud-btn.btn-submit { background: #16a34a; border-color: #4ade80; }
+  .hud-btn.btn-trophy { background: #d97706; border-color: #fde047; }
+  .hud-btn.btn-reset { background: rgba(220,38,38,0.85); border-color: #f87171; }
+
+  .container { max-width: 1000px; margin: 0 auto; padding: 16px 14px 64px; position: relative; z-index: 1; }
+  .hero-banner {
+    background: var(--hero-grad); color: #fff; border-radius: 18px; padding: 20px; text-align: center;
+    margin-bottom: 16px; border-bottom: 5px solid var(--accent);
+  }
+  .hero-banner h1 { margin: 4px 0; font-size: clamp(20px, 3vw, 28px); text-transform: uppercase; }
+
+  .hof-card {
+    background: #fff; border-radius: 18px; border: 3px solid var(--accent); padding: 20px;
+    margin-bottom: 18px; font-family: -apple-system, sans-serif;
+  }
+  .hof-meta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px 0 14px; }
+  .hof-chip { background: var(--slate-100); border: 1px solid var(--slate-200); border-radius: 10px; padding: 6px 12px; font-size: 13px; }
+  .badge-shelf { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px 0 14px; }
+  .ach-badge {
+    background: #fef9c3; border: 1.5px solid #eab308; color: #713f12; border-radius: 99px;
+    padding: 5px 13px; font-size: 12.5px; font-weight: 800;
+  }
+  .hof-grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 22px; margin-bottom: 14px; }
+  .hof-big-score { font-size: 40px; font-weight: 900; color: var(--primary); }
+  .summary-tbl { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 13.5px; }
+  .summary-tbl th, .summary-tbl td { border: 1px solid var(--slate-200); padding: 7px 8px; text-align: center; }
+  .summary-tbl th { background: var(--primary-soft); color: var(--primary); }
+  .hof-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .btn-download-img {
+    background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border: none;
+    padding: 11px 20px; border-radius: 12px; font-size: 14.5px; font-weight: 800; cursor: pointer;
+  }
+  .cert-preview-wrap { margin-top: 14px; text-align: center; background: var(--slate-100); border-radius: 12px; padding: 12px; }
+  .cert-preview-wrap img { max-width: 100%; height: auto; border-radius: 10px; }
+
+  .nav-panel { background: #fff; border-radius: 14px; padding: 12px 14px; margin-bottom: 16px; border: 1px solid var(--slate-200); font-family: -apple-system, sans-serif; }
+  .filter-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .filter-tab { padding: 6px 12px; border-radius: 99px; border: 1px solid var(--slate-200); background: var(--slate-100); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .filter-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .q-nav-grid { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .q-nav-btn { min-width: 34px; height: 28px; padding: 0 6px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .q-nav-btn.status-answered { background: #2563eb; color: #fff; border-color: #1d4ed8; }
+  .q-nav-btn.status-correct { background: #16a34a; color: #fff; border-color: #15803d; }
+  .q-nav-btn.status-wrong { background: var(--red); color: #fff; border-color: #b91c1c; }
+  .q-nav-btn.status-partial { background: var(--amber); color: #fff; border-color: #b45309; }
+
+  .part-banner { background: var(--primary-soft); border-left: 5px solid var(--primary); border-radius: 0 10px 10px 0; padding: 10px 14px; margin: 18px 0 12px; }
+  .part-banner h2 { margin: 0; font-size: 17.5px; color: var(--primary); }
+
+  .q-card { background: #fff; border: 1.5px solid var(--slate-200); border-radius: 14px; padding: 18px; margin-bottom: 14px; scroll-margin-top: 86px; }
+  .q-card.card-correct { border-color: #4ade80; }
+  .q-card.card-wrong { border-color: #f87171; }
+  .q-card.card-partial { border-color: #fbbf24; }
+  .q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .q-head-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .q-badge { background: var(--primary); color: #fff; font-weight: 700; padding: 2px 10px; border-radius: 8px; font-size: 14.5px; margin-right: 6px; }
+  .q-meta-tag { font-family: -apple-system, sans-serif; font-size: 11.5px; font-weight: 700; background: var(--slate-100); color: var(--slate-700); border: 1px solid var(--slate-200); padding: 2px 8px; border-radius: 99px; margin-right: 4px; }
+  .btn-hint { font-family: -apple-system, sans-serif; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; border: 1.5px solid #f59e0b; background: #fef3c7; color: #92400e; cursor: pointer; }
+  .hint-box { display: none; margin-top: 10px; border-radius: 10px; border: 1px solid #fcd34d; border-left: 4px solid #f59e0b; background: #fffbeb; color: #78350f; padding: 10px 12px; font-size: 15.5px; }
+  .hint-box.visible { display: block; }
+  .hint-step-line { padding: 5px 8px; margin-top: 5px; border-radius: 7px; background: rgba(254,243,199,0.6); border-left: 3px solid #d97706; }
+
+  .q-status-tag { display: none; font-family: -apple-system, sans-serif; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 99px; }
+  .q-status-tag.show-answered { display: inline-block; background: #dbeafe; color: #1e40af; }
+  .q-status-tag.show-correct { display: inline-block; background: #dcfce7; color: #166534; }
+  .q-status-tag.show-wrong { display: inline-block; background: #fee2e2; color: #991b1b; }
+  .q-status-tag.show-partial { display: inline-block; background: #fef3c7; color: #92400e; }
+
+  .options-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 12px; }
+  @media (max-width: 640px) { .options-grid { grid-template-columns: 1fr; } .q-head { flex-direction: column; } }
+  .opt-btn { display: flex; align-items: center; gap: 10px; text-align: left; padding: 11px 13px; border-radius: 11px; border: 2px solid #cbd5e1; background: #fff; font-family: 'Times New Roman', serif; font-size: 17px; cursor: pointer; }
+  .opt-key { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); font-weight: 700; flex-shrink: 0; font-size: 14.5px; }
+  .opt-btn.is-selected { background: #eff6ff; border-color: #2563eb; }
+  .opt-btn.is-selected .opt-key { background: #2563eb; color: #fff; }
+  .opt-btn.is-correct { background: var(--green-bg); border-color: var(--green); }
+  .opt-btn.is-correct .opt-key { background: var(--green); color: #fff; }
+  .opt-btn.is-wrong { background: var(--red-bg); border-color: var(--red); }
+  .opt-btn.is-wrong .opt-key { background: var(--red); color: #fff; }
+
+  .tf-item { border: 1.5px solid var(--slate-200); border-radius: 11px; padding: 10px 12px; margin-top: 9px; background: #fcfdff; }
+  .tf-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .tf-text { flex: 1 1 300px; font-size: 17px; }
+  .tf-btns { display: flex; gap: 8px; }
+  .tf-btn { font-family: -apple-system, sans-serif; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 9px; border: 1.5px solid #cbd5e1; background: #fff; cursor: pointer; }
+  .tf-btn.picked-selected { background: #2563eb; color: #fff; border-color: #1d4ed8; }
+  .tf-btn.picked-correct { background: var(--green); color: #fff; border-color: var(--green); }
+  .tf-btn.picked-wrong { background: var(--red); color: #fff; border-color: var(--red); }
+  .tf-feedback { display: none; margin-top: 8px; padding: 6px 10px; border-radius: 8px; font-size: 14.5px; }
+  .tf-feedback.visible { display: block; }
+  .tf-feedback.fb-ok { background: var(--green-bg); border: 1px solid var(--green-border); color: #14532d; }
+  .tf-feedback.fb-err { background: var(--red-bg); border: 1px solid var(--red-border); color: #7f1d1d; }
+
+  .sa-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+  .sa-input { width: 230px; max-width: 100%; padding: 9px 12px; border-radius: 10px; border: 2px solid #94a3b8; font-size: 16px; font-weight: 700; color: var(--primary); }
+  .sa-input.input-ok { border-color: var(--green); background: var(--green-bg); }
+  .sa-input.input-err { border-color: var(--red); background: var(--red-bg); }
+
+  .sol-action-wrap { margin-top: 12px; }
+  .btn-view-sol { font-family: -apple-system, sans-serif; font-size: 13px; font-weight: 700; padding: 7px 14px; border-radius: 10px; border: 1.5px solid var(--primary); background: var(--primary-soft); color: var(--primary); cursor: pointer; }
+  .explain-box { display: none; margin-top: 10px; border-radius: 11px; border: 1px solid #cbd5e1; border-left: 5px solid var(--primary); background: #f8fafc; padding: 12px 14px; }
+  .explain-box.visible { display: block; }
+  .explain-list { margin: 0; padding: 0; list-style: none; }
+  .explain-list li { padding: 6px 10px; border-radius: 8px; margin-bottom: 5px; font-size: 15.5px; }
+  .explain-list li.exp-right { background: var(--green-bg); border: 1px solid var(--green-border); color: #14532d; }
+  .explain-list li.exp-wrong-picked { background: var(--red-bg); border: 1px solid var(--red-border); color: #7f1d1d; }
+  .explain-list li.exp-neutral { background: #fff; border: 1px solid var(--slate-200); }
+
+  .bottom-submit-wrap { margin-top: 22px; text-align: center; padding: 20px; background: #fff; border-radius: 16px; border: 2px dashed var(--primary); font-family: -apple-system, sans-serif; }
+  .big-submit-btn { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; border: none; padding: 14px 30px; border-radius: 13px; font-size: 16.5px; font-weight: 800; cursor: pointer; }
+
+  table.data-tbl { border-collapse: collapse; margin: 10px auto; font-size: 15.5px; }
+  table.data-tbl th, table.data-tbl td { border: 1px solid #64748b; padding: 5px 10px; text-align: center; }
+  .svg-fig-wrap { text-align: center; margin: 10px 0; overflow-x: auto; }
+  .svg-fig-wrap svg { max-width: 100%; height: auto; background: #fff; border-radius: 8px; }
+  .m { font-style: italic; }
+  .frac { display: inline-block; vertical-align: middle; text-align: center; font-size: 0.92em; line-height: 1.15; margin: 0 2px; }
+  .frac .num { display: block; border-bottom: 1px solid currentColor; padding: 0 3px 1px; }
+  .frac .den { display: block; padding: 2px 3px 0; }
+  .vec { display: inline-block; position: relative; padding-top: 0.2em; }
+  .vec-arrow { position: absolute; top: -0.45em; left: 0; right: 0; text-align: center; font-style: normal; font-size: 0.78em; }
+  .sqrt-wrap { display: inline-block; }
+  .sqrt-rad { display: inline-block; border-top: 1px solid currentColor; padding: 1px 3px 0; margin-left: -1px; }
+  .lim-box { display: inline-block; vertical-align: middle; text-align: center; line-height: 1.05; margin: 0 2px; }
+  .lim-top { display: block; font-style: normal; }
+  .lim-sub { display: block; font-size: 0.72em; }
+  .sys-eq { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 3px 2px; }
+  .sys-brace { border-left: 2px solid currentColor; border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; border-radius: 6px 0 0 6px; width: 6px; margin-right: 5px; }
+  .sys-rows { display: flex; flex-direction: column; text-align: left; gap: 2px; }
+
+  .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 300; display: none; align-items: center; justify-content: center; padding: 16px; font-family: -apple-system, sans-serif; }
+  .modal-overlay.open { display: flex; }
+  .modal-card { background: #fff; border-radius: 16px; max-width: 440px; width: 100%; padding: 22px; }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--slate-200); padding-bottom: 10px; margin-bottom: 12px; }
+  .modal-head h3 { margin: 0; color: var(--primary); font-size: 18px; }
+  .close-btn { background: var(--slate-100); border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 17px; cursor: pointer; }
+  .modal-actions { margin-top: 16px; display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+  .modal-btn { padding: 8px 16px; border-radius: 9px; font-size: 13.5px; font-weight: 700; cursor: pointer; border: none; }
+  .modal-btn-secondary { background: var(--slate-100); color: var(--slate-700); border: 1px solid #cbd5e1; }
+  .modal-btn-primary { background: var(--primary); color: #fff; }
+  .modal-btn-danger { background: var(--red); color: #fff; }
+  .modal-btn-success { background: #16a34a; color: #fff; }
+</style>
+</head>
+<body data-theme="jungle">
+
+<div class="gate-screen" id="player-gate" role="dialog" aria-modal="true">
+  <div class="gate-card">
+    <div style="font-size:38px;margin-bottom:6px;" id="player-gate-icon">🌿</div>
+    <h2 style="margin:0 0 6px;color:var(--primary);font-size:20px;" id="player-gate-title">ĐĂNG KÝ VÀO THỬ THÁCH</h2>
+    <p style="margin:0 0 14px;font-size:13px;color:var(--slate-500);">Nhập Họ tên, Lớp, chọn 1 trong 8 chủ đề và Mật khẩu</p>
+    <div class="field-group">
+      <label class="field-label" for="player-name-input">Họ và tên học sinh *</label>
+      <input type="text" class="gate-input" id="player-name-input" placeholder="Ví dụ: Hoàng Tiến Dũng">
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="player-class-input">Lớp *</label>
+      <input type="text" class="gate-input" id="player-class-input" placeholder="Ví dụ: 12A1">
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="gate-theme-select">Chọn 1 trong 8 chủ đề</label>
+      <select class="gate-input" id="gate-theme-select"></select>
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="login-pwd-input">Mật khẩu *</label>
+      <div class="gate-input-wrap">
+        <input type="password" class="gate-input pwd-input" id="login-pwd-input" placeholder="Nhập mật khẩu...">
+        <button type="button" class="pwd-toggle-btn" id="login-toggle-vis" aria-label="Hiện/Ẩn mật khẩu">👁</button>
+      </div>
+    </div>
+    <div class="gate-error" id="player-error">Vui lòng nhập đầy đủ Họ tên, Lớp và Mật khẩu!</div>
+    <button type="button" class="gate-submit-btn" id="player-start-btn">🚀 Bắt đầu ngay</button>
+  </div>
+</div>
+
+<div id="app-shell" class="hidden-section">
+  <div class="watermark-layer" aria-hidden="true"><div class="watermark-text" id="watermark-text">Thầy Trình Toán</div></div>
+  <header class="hud-bar">
+    <div class="hud-inner">
+      <div class="hud-stats">
+        <div class="stat-pill"><span class="stat-label">Học sinh</span><span class="stat-val" id="hud-player"></span></div>
+        <div class="stat-pill"><span class="stat-label">Thời gian</span><span class="stat-val accent-gold" id="hud-timer">00:00</span></div>
+        <div class="stat-pill" style="min-width:124px;">
+          <div style="display:flex;justify-content:space-between;"><span class="stat-label">Tiến độ</span><span class="stat-val accent-mint" id="hud-done" style="font-size:13px;">0/0</span></div>
+          <div class="progress-track"><div class="progress-fill" id="hud-bar"></div></div>
+        </div>
+        <div class="stat-pill"><span class="stat-label">Gợi ý</span><span class="stat-val accent-gold" id="hud-hints">0</span></div>
+        <div class="stat-pill hidden-section" id="hud-score-pill"><span class="stat-label" id="hud-score-label">Điểm</span><span class="stat-val accent-gold" id="hud-score">0,00</span></div>
+      </div>
+      <div class="hud-actions">
+        <select class="hud-select" id="hud-theme-select" aria-label="Chọn 1 trong 8 chủ đề"></select>
+        <button class="hud-btn" id="btn-music" type="button">🎵 Nhạc: Bật</button>
+        <button class="hud-btn" id="btn-sound" type="button">🔊 Âm: Bật</button>
+        <button class="hud-btn btn-submit" id="btn-submit-top" type="button">🏁 Nộp bài</button>
+        <button class="hud-btn btn-trophy hidden-section" id="btn-scroll-hof" type="button">🏆 Vinh danh</button>
+        <button class="hud-btn btn-reset" id="btn-reset" type="button">↺ Chơi lại</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-banner">
+      <div id="hero-badge" style="font-family:-apple-system,sans-serif;font-size:12px;font-weight:800;color:#fde047;"></div>
+      <h1 id="exam-title"></h1>
+      <p id="exam-subtitle" style="margin:0;font-weight:700;"></p>
+      <p id="exam-mission" style="margin:6px auto 0;max-width:700px;font-family:-apple-system,sans-serif;font-size:13px;color:#e2e8f0;"></p>
+    </section>
+
+    <section class="hof-card hidden-section" id="hof-section">
+      <div style="text-align:center;">
+        <div style="font-size:44px;" id="hof-trophy">🏆</div>
+        <div id="hof-rank" style="display:inline-block;background:var(--accent-soft);color:#92400e;padding:4px 14px;border-radius:99px;font-size:13px;font-weight:800;"></div>
+        <h2 id="hof-student-line" style="margin:8px 0 4px;color:var(--primary);"></h2>
+        <div class="badge-shelf" id="hof-badges"></div>
+        <div class="hof-meta-row">
+          <span class="hof-chip">⏱ Thời gian: <strong id="hof-duration"></strong></span>
+          <span class="hof-chip">📅 Hoàn thành: <strong id="hof-datetime"></strong></span>
+          <span class="hof-chip">💡 Lần bấm gợi ý: <strong id="hof-hint-count"></strong></span>
+          <span class="hof-chip">❌ Câu sai theo phần: <strong id="hof-wrong-summary"></strong></span>
+        </div>
+      </div>
+      <div class="hof-grid">
+        <svg width="124" height="124" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="48" fill="none" stroke="#e2e8f0" stroke-width="14"></circle>
+          <circle id="donut-arc" cx="60" cy="60" r="48" fill="none" stroke="#16a34a" stroke-width="14" stroke-dasharray="301.59" stroke-dashoffset="301.59" stroke-linecap="round" transform="rotate(-90 60 60)"></circle>
+          <text id="donut-text" x="60" y="65" text-anchor="middle" font-size="21" font-weight="800" fill="#14532d">0%</text>
+        </svg>
+        <div style="text-align:center;">
+          <div class="hof-big-score" id="hof-score">0,00</div>
+          <div id="hof-detail" style="font-size:13.5px;color:var(--slate-500);font-weight:600;"></div>
+          <p id="hof-cheer" style="margin:6px 0 0;font-weight:700;color:#15803d;font-size:14px;"></p>
+        </div>
+      </div>
+      <table class="summary-tbl">
+        <thead><tr><th>Phần</th><th>Đúng</th><th>Sai</th><th>Gợi ý</th><th>Điểm đạt</th><th>Tối đa</th></tr></thead>
+        <tbody id="summary-tbody"></tbody>
+      </table>
+      <div class="hof-actions">
+        <button type="button" class="btn-download-img" id="btn-download-cert">📸 Tải ảnh kết quả PNG</button>
+        <button type="button" class="btn-view-sol hidden-section" id="btn-unlock-all-sol">Mở khóa toàn bộ lời giải</button>
+      </div>
+      <div class="cert-preview-wrap">
+        <img id="cert-preview-img" alt="Ảnh kết quả làm bài">
+        <p style="font-size:12px;color:var(--slate-500);margin:6px 0 0;">Trên iPhone/iPad: nhấn giữ ảnh phía trên → <strong>Thêm vào Ảnh</strong>.</p>
+      </div>
+    </section>
+
+    <section class="nav-panel">
+      <div class="filter-tabs" id="filter-tabs"></div>
+      <div class="q-nav-grid" id="q-nav-grid"></div>
+    </section>
+
+    <div id="quiz-root"></div>
+
+    <div class="bottom-submit-wrap" id="bottom-submit-wrap">
+      <button type="button" class="big-submit-btn" id="btn-submit-bottom">🏁 Nộp bài &amp; Xem kết quả</button>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="sol-pwd-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head"><h3>🔒 Nhập mật khẩu xem lời giải</h3><button class="close-btn" id="close-sol-modal" type="button">×</button></div>
+      <p style="margin:0 0 10px;font-size:14px;color:var(--slate-700);">Nhập mật khẩu để xem lại lời giải chi tiết.</p>
+      <div class="gate-input-wrap">
+        <input type="password" class="gate-input pwd-input" id="sol-pwd-input" placeholder="Nhập mật khẩu...">
+        <button type="button" class="pwd-toggle-btn" id="sol-toggle-vis" aria-label="Hiện/Ẩn">👁</button>
+      </div>
+      <div class="gate-error" id="sol-pwd-error">Mật khẩu chưa chính xác!</div>
+      <div class="modal-actions">
+        <button class="modal-btn modal-btn-secondary" id="cancel-sol-modal" type="button">Hủy</button>
+        <button class="modal-btn modal-btn-primary" id="confirm-sol-modal" type="button">🔓 Xem lời giải</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="submit-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head"><h3>🏁 Xác nhận nộp bài</h3><button class="close-btn" id="close-submit-modal" type="button">×</button></div>
+      <p id="submit-modal-msg" style="margin:0;font-size:14.5px;color:var(--slate-700);"></p>
+      <div class="modal-actions">
+        <button class="modal-btn modal-btn-secondary" id="btn-go-unanswered" type="button">Làm tiếp</button>
+        <button class="modal-btn modal-btn-success" id="btn-confirm-submit" type="button">Nộp bài</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="reset-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head"><h3>↺ Chơi lại từ đầu</h3><button class="close-btn" id="close-reset" type="button">×</button></div>
+      <p style="margin:0;font-size:14.5px;color:var(--slate-700);">Xóa toàn bộ bài làm hiện tại và bắt đầu lại?</p>
+      <div class="modal-actions">
+        <button class="modal-btn modal-btn-secondary" id="cancel-reset" type="button">Hủy</button>
+        <button class="modal-btn modal-btn-danger" id="confirm-reset" type="button">Chơi lại</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+  /* === [EXAM_DATA_START] === */
+  const EXAM_DATA = {
+    "EXAM_CONFIG": {
+      "title": "ĐỀ ÔN TẬP CUỐI KÌ 1 – TOÁN 12",
+      "subtitle": "Môn Toán – Lớp 12 (Cấu trúc CV 764)",
+      "gameTitle": "CHINH PHỤC TOÁN 12",
+      "missionText": "Hoàn thành bài làm để nộp bài, nhận huy hiệu và xem lại lời giải khi có điểm! Mỗi câu có tối đa 3 gợi ý (chi tiết tăng dần); mỗi lần bấm 💡 Gợi ý giảm 50% điểm câu đó.",
+      "theme": "jungle",
+      "themeIcon": "🌿",
+      "watermark": "Thầy Trình Toán",
+      "loginPassword": "0342386163",
+      "figureMode": "latex-pdf-to-svg",
+      "storageKey": "de_toan12_ck1_lim12_v1",
+      "scoring": { "p1PerQ": 0.25, "p2Table": [0, 0.1, 0.25, 0.5, 1.0], "p3PerQ": 0.5 }
+    },
+    "PART1": [
+      {
+        "id": 1,
+        "level": "Thông hiểu",
+        "stem": "Cho hàm số <span class=\"m\">f</span>(<span class=\"m\">x</span>) = <span class=\"m\">x</span><sup>3</sup> − 3<span class=\"m\">x</span><sup>2</sup> − 24<span class=\"m\">x</span> + 15. Mệnh đề nào sau đây là <strong>đúng</strong>?",
+        "options": {
+          "A": "Hàm số đồng biến trên khoảng (−2; 4)",
+          "B": "Hàm số nghịch biến trên khoảng (−2; 4)",
+          "C": "Hàm số nghịch biến trên khoảng (4; +∞)",
+          "D": "Hàm số đồng biến trên khoảng (−∞; 4)"
+        },
+        "correct": "B",
+        "hints": [
+          "Lập đạo hàm <span class=\"m\">f'</span>(<span class=\"m\">x</span>), giải phương trình <span class=\"m\">f'</span>(<span class=\"m\">x</span>) = 0 và lập bảng xét dấu <span class=\"m\">f'</span>(<span class=\"m\">x</span>) trên từng khoảng xác định.",
+          "Hàm số <span class=\"m\">f</span>(<span class=\"m\">x</span>) nghịch biến trên khoảng <span class=\"m\">K</span> khi và chỉ khi <span class=\"m\">f'</span>(<span class=\"m\">x</span>) ≤ 0, ∀<span class=\"m\">x</span> ∈ <span class=\"m\">K</span>.",
+          "Tập xác định 𝒟 = ℝ. Đạo hàm <span class=\"m\">f'</span>(<span class=\"m\">x</span>) = 3<span class=\"m\">x</span><sup>2</sup> − 6<span class=\"m\">x</span> − 24 = 3(<span class=\"m\">x</span> + 2)(<span class=\"m\">x</span> − 4). Nghiệm <span class=\"m\">x</span> = −2 hoặc <span class=\"m\">x</span> = 4; xét dấu tam thức bậc hai trong khoảng hai nghiệm."
+        ],
+        "explanations": {
+          "A": "Sai. Trên khoảng (−2; 4), <span class=\"m\">f'</span>(<span class=\"m\">x</span>) &lt; 0 nên hàm số nghịch biến, không phải đồng biến.",
+          "B": "<strong>Đúng.</strong> Ta có <span class=\"m\">f'</span>(<span class=\"m\">x</span>) = 3<span class=\"m\">x</span><sup>2</sup> − 6<span class=\"m\">x</span> − 24 = 3(<span class=\"m\">x</span> + 2)(<span class=\"m\">x</span> − 4) &lt; 0 ∀<span class=\"m\">x</span> ∈ (−2; 4). Bảng biến thiên:<div class=\"svg-fig-wrap\"><svg viewBox=\"0 0 430 148\" width=\"410\" height=\"142\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"arr1\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#0f172a\"/></marker></defs><rect x=\"10\" y=\"8\" width=\"410\" height=\"132\" fill=\"#fff\" stroke=\"#0f172a\" stroke-width=\"1.3\"/><line x1=\"75\" y1=\"8\" x2=\"75\" y2=\"140\" stroke=\"#0f172a\" stroke-width=\"1.3\"/><line x1=\"10\" y1=\"38\" x2=\"420\" y2=\"38\" stroke=\"#0f172a\" stroke-width=\"1.3\"/><line x1=\"10\" y1=\"68\" x2=\"420\" y2=\"68\" stroke=\"#0f172a\" stroke-width=\"1.3\"/><g font-family=\"Times New Roman, serif\" font-size=\"15\" fill=\"#0f172a\" text-anchor=\"middle\"><text x=\"42\" y=\"28\" font-style=\"italic\">x</text><text x=\"42\" y=\"58\" font-style=\"italic\">f'(x)</text><text x=\"42\" y=\"108\" font-style=\"italic\">f(x)</text><text x=\"102\" y=\"28\">−∞</text><text x=\"195\" y=\"28\">−2</text><text x=\"298\" y=\"28\">4</text><text x=\"395\" y=\"28\">+∞</text><text x=\"148\" y=\"58\">+</text><text x=\"195\" y=\"58\">0</text><text x=\"246\" y=\"58\">−</text><text x=\"298\" y=\"58\">0</text><text x=\"346\" y=\"58\">+</text><text x=\"102\" y=\"128\">−∞</text><text x=\"195\" y=\"86\">43</text><text x=\"298\" y=\"128\">−65</text><text x=\"395\" y=\"86\">+∞</text></g><line x1=\"118\" y1=\"122\" x2=\"178\" y2=\"84\" stroke=\"#0f172a\" stroke-width=\"1.3\" marker-end=\"url(#arr1)\"/><line x1=\"210\" y1=\"84\" x2=\"280\" y2=\"122\" stroke=\"#0f172a\" stroke-width=\"1.3\" marker-end=\"url(#arr1)\"/><line x1=\"316\" y1=\"122\" x2=\"378\" y2=\"84\" stroke=\"#0f172a\" stroke-width=\"1.3\" marker-end=\"url(#arr1)\"/></svg></div>",
+          "C": "Sai. Trên khoảng (4; +∞), <span class=\"m\">f'</span>(<span class=\"m\">x</span>) &gt; 0 nên hàm số đồng biến.",
+          "D": "Sai. Trên (−∞; 4), đạo hàm đổi dấu tại <span class=\"m\">x</span> = −2 nên hàm số không đơn điệu."
+        }
+      },
+      {
+        "id": 2,
+        "level": "Thông hiểu",
+        "stem": "Cho hàm số <span class=\"m\">f</span>(<span class=\"m\">x</span>) = <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span><span class=\"m\">x</span><sup>3</sup> − <span class=\"m\">mx</span><sup>2</sup> + 64<span class=\"m\">x</span> − 10 với <span class=\"m\">m</span> là tham số thực. Có bao nhiêu giá trị nguyên của <span class=\"m\">m</span> thuộc đoạn [−8; 8] để hàm số đồng biến trên khoảng (−∞; +∞)?",
+        "options": {
+          "A": "15",
+          "B": "16",
+          "C": "17",
+          "D": "18"
+        },
+        "correct": "C",
+        "hints": [
+          "Hàm số bậc ba đồng biến trên ℝ ⇔ <span class=\"m\">f'</span>(<span class=\"m\">x</span>) ≥ 0, ∀<span class=\"m\">x</span> ∈ ℝ.",
+          "Đối với tam thức bậc hai <span class=\"m\">Ax</span><sup>2</sup> + <span class=\"m\">Bx</span> + <span class=\"m\">C</span> có <span class=\"m\">A</span> &gt; 0, điều kiện <span class=\"m\">f'</span>(<span class=\"m\">x</span>) ≥ 0, ∀<span class=\"m\">x</span> ∈ ℝ là Δ' ≤ 0.",
+          "Đạo hàm <span class=\"m\">f'</span>(<span class=\"m\">x</span>) = <span class=\"m\">x</span><sup>2</sup> − 2<span class=\"m\">mx</span> + 64 có <span class=\"m\">a</span> = 1 &gt; 0 và Δ' = <span class=\"m\">m</span><sup>2</sup> − 64 ≤ 0. Giải bất phương trình rồi đếm số nguyên <span class=\"m\">m</span> ∈ [−8; 8]."
+        ],
+        "explanations": {
+          "A": "Sai. Bỏ sót hai đầu mút <span class=\"m\">m</span> = −8 và <span class=\"m\">m</span> = 8 (khi <span class=\"m\">m</span> = ±8 thì <span class=\"m\">f'</span>(<span class=\"m\">x</span>) = (<span class=\"m\">x</span> ∓ 8)<sup>2</sup> ≥ 0 vẫn đồng biến trên ℝ).",
+          "B": "Sai. Đếm thiếu 1 giá trị nguyên trong đoạn [−8; 8].",
+          "C": "<strong>Đúng.</strong> Ta có <span class=\"m\">f'</span>(<span class=\"m\">x</span>) = <span class=\"m\">x</span><sup>2</sup> − 2<span class=\"m\">mx</span> + 64. Hàm số đồng biến trên ℝ ⇔ Δ' = <span class=\"m\">m</span><sup>2</sup> − 64 ≤ 0 ⇔ −8 ≤ <span class=\"m\">m</span> ≤ 8. Số giá trị nguyên của <span class=\"m\">m</span> là 8 − (−8) + 1 = 17.",
+          "D": "Sai. Đếm thừa 1 giá trị nguyên."
+        }
+      },
+      {
+        "id": 3,
+        "level": "Thông hiểu",
+        "stem": "Giá trị lớn nhất <span class=\"m\">M</span> và giá trị nhỏ nhất <span class=\"m\">m</span> của hàm số <span class=\"m\">f</span>(<span class=\"m\">x</span>) = <span class=\"m\">x</span> + <span class=\"frac\"><span class=\"num\">64</span><span class=\"den\"><span class=\"m\">x</span></span></span> trên đoạn [1; 16] lần lượt là",
+        "options": {
+          "A": "<span class=\"m\">M</span> = 65, <span class=\"m\">m</span> = 16",
+          "B": "<span class=\"m\">M</span> = 65, <span class=\"m\">m</span> = 20",
+          "C": "<span class=\"m\">M</span> = 64, <span class=\"m\">m</span> = 16",
+          "D": "<span class=\"m\">M</span> = 20, <span class=\"m\">m</span> = 16"
+        },
+        "correct": "A",
+        "hints": [
+          "Tìm các điểm dừng <span class=\"m\">x</span><sub><span class=\"m\">i</span></sub> ∈ [1; 16] thỏa mãn <span class=\"m\">f'</span>(<span class=\"m\">x</span><sub><span class=\"m\">i</span></sub>) = 0, sau đó so sánh giá trị <span class=\"m\">f</span>(<span class=\"m\">x</span><sub><span class=\"m\">i</span></sub>) với <span class=\"m\">f</span>(1) và <span class=\"m\">f</span>(16).",
+          "<span class=\"m\">M</span> = max<sub>[1; 16]</sub> <span class=\"m\">f</span>(<span class=\"m\">x</span>), <span class=\"m\">m</span> = min<sub>[1; 16]</sub> <span class=\"m\">f</span>(<span class=\"m\">x</span>).",
+          "Đạo hàm <span class=\"m\">f'</span>(<span class=\"m\">x</span>) = 1 − <span class=\"frac\"><span class=\"num\">64</span><span class=\"den\"><span class=\"m\">x</span><sup>2</sup></span></span> = 0 ⇔ <span class=\"m\">x</span> = 8 ∈ [1; 16] (loại <span class=\"m\">x</span> = −8). Tính <span class=\"m\">f</span>(1), <span class=\"m\">f</span>(8), <span class=\"m\">f</span>(16) để so sánh."
+        ],
+        "explanations": {
+          "A": "<strong>Đúng.</strong> Ta có <span class=\"m\">f'</span>(<span class=\"m\">x</span>) = 1 − <span class=\"frac\"><span class=\"num\">64</span><span class=\"den\"><span class=\"m\">x</span><sup>2</sup></span></span> = 0 ⇒ <span class=\"m\">x</span> = 8 ∈ [1; 16]. Tính <span class=\"m\">f</span>(1) = 65, <span class=\"m\">f</span>(8) = 16, <span class=\"m\">f</span>(16) = 20 ⇒ <span class=\"m\">M</span> = 65, <span class=\"m\">m</span> = 16.",
+          "B": "Sai. Giá trị nhỏ nhất đạt tại <span class=\"m\">x</span> = 8 (<span class=\"m\">f</span>(8) = 16), nhỏ hơn <span class=\"m\">f</span>(16) = 20.",
+          "C": "Sai. Tính nhầm <span class=\"m\">f</span>(1) = 1 + 64 = 65, không phải 64.",
+          "D": "Sai. So sánh thiếu giá trị <span class=\"m\">f</span>(1) = 65."
+        }
+      },
+      {
+        "id": 4,
+        "level": "Thông hiểu",
+        "stem": "Tổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số <span class=\"m\">y</span> = <span class=\"frac\"><span class=\"num\">7<span class=\"m">x</span> − 3</span><span class=\"den\"><span class=\"m">x</span> + 5</span></span> là",
+        "options": {
+          "A": "1",
+          "B": "2",
+          "C": "3",
+          "D": "0"
+        },
+        "correct": "B",
+        "hints": [
+          "Xác định giới hạn của hàm số khi <span class=\"m\">x</span> → −5<sup>±</sup> và khi <span class=\"m\">x</span> → ±∞.",
+          "<span class=\"m\">x</span> = <span class=\"m\">x</span><sub>0</sub> là TCĐ nếu lim<sub><span class=\"m\">x</span>→<span class=\"m\">x</span><sub>0</sub><sup>±</sup></sub> <span class=\"m\">y</span> = ±∞; <span class=\"m\">y</span> = <span class=\"m\">y</span><sub>0</sub> là TCN nếu lim<sub><span class=\"m\">x</span>→±∞</sub> <span class=\"m\">y</span> = <span class=\"m\">y</span><sub>0</sub>.",
+          "Mẫu số bằng 0 tại <span class=\"m\">x</span> = −5 (tử số bằng −38 ≠ 0) và tỉ số hệ số bậc cao nhất của tử và mẫu là <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">1</span></span> = 7."
+        ],
+        "explanations": {
+          "A": "Sai. Thiếu một trong hai đường tiệm cận đứng hoặc ngang.",
+          "B": "<strong>Đúng.</strong> Đồ thị có 1 tiệm cận đứng <span class=\"m\">x</span> = −5 (do lim<sub><span class=\"m\">x</span>→−5<sup>+</sup></sub> <span class=\"m\">y</span> = −∞) và 1 tiệm cận ngang <span class=\"m\">y</span> = 7 (do lim<sub><span class=\"m\">x</span>→±∞</sub> <span class=\"m\">y</span> = 7). Tổng cộng có 2 đường tiệm cận.",
+          "C": "Sai. Hàm phân thức bậc nhất trên bậc nhất có tối đa 2 đường tiệm cận.",
+          "D": "Sai. Hàm số không suy biến nên có đủ tiệm cận đứng và tiệm cận ngang."
+        }
+      },
+      {
+        "id": 5,
+        "level": "Thông hiểu",
+        "stem": "Phương trình đường tiệm cận xiên của đồ thị hàm số <span class=\"m\">y</span> = <span class=\"frac\"><span class=\"num\"><span class=\"m">x</span><sup>2</sup> + 6<span class=\"m">x</span> − 4</span><span class=\"den\"><span class=\"m">x</span> + 5</span></span> là",
+        "options": {
+          "A": "<span class=\"m">y</span> = <span class=\"m">x</span> + 1",
+          "B": "<span class=\"m">y</span> = <span class=\"m">x</span> − 1",
+          "C": "<span class=\"m">y</span> = 2<span class=\"m">x</span> + 1",
+          "D": "<span class=\"m">y</span> = <span class=\"m">x</span> + 6"
+        },
+        "correct": "A",
+        "hints": [
+          "Biến đổi phân thức bằng cách lấy tử số chia cho mẫu số.",
+          "Viết <span class=\"m\">y</span> = <span class=\"m\">ax</span> + <span class=\"m\">b</span> + <span class=\"frac\"><span class=\"num\"><span class=\"m\">r</span></span><span class=\"den\"><span class=\"m">x</span> + 5</span></span>, khi đó đường thẳng <span class=\"m\">y</span> = <span class=\"m\">ax</span> + <span class=\"m\">b</span> là tiệm cận xiên.",
+          "Tách tử số: <span class=\"m\">x</span><sup>2</sup> + 6<span class=\"m">x</span> − 4 = <span class=\"m\">x</span>(<span class=\"m\">x</span> + 5) + 1(<span class=\"m\">x</span> + 5) − 9."
+        ],
+        "explanations": {
+          "A": "<strong>Đúng.</strong> Ta có <span class=\"m\">y</span> = <span class=\"m\">x</span> + 1 − <span class=\"frac\"><span class=\"num\">9</span><span class=\"den\"><span class=\"m">x</span> + 5</span></span>. Vì lim<sub><span class=\"m\">x</span>→±∞</sub> [<span class=\"m\">y</span> − (<span class=\"m\">x</span> + 1)] = 0 nên <span class=\"m\">y</span> = <span class=\"m\">x</span> + 1 là tiệm cận xiên.",
+          "B": "Sai. Nhầm dấu khi chia đa thức (<span class=\"m\">x</span><sup>2</sup> + 6<span class=\"m">x</span> − 4) cho (<span class=\"m\">x</span> + 5).",
+          "C": "Sai. Hệ số góc <span class=\"m\">a</span> = lim<sub><span class=\"m\">x</span>→∞</sub> <span class=\"frac\"><span class=\"num\"><span class=\"m">y</span></span><span class=\"den\"><span class=\"m">x</span></span></span> = 1 ≠ 2.",
+          "D": "Sai. Chưa trừ phần tích của <span class=\"m\">x</span> với 5 ở mẫu số."
+        }
+      },
+      {
+        "id": 6,
+        "level": "Thông hiểu",
+        "stem": "Tọa độ tâm đối xứng <span class=\"m\">I</span> của đồ thị hàm số <span class=\"m\">y</span> = <span class=\"frac\"><span class=\"num\">7<span class=\"m">x</span> + 3</span><span class=\"den\"><span class=\"m">x</span> − 2</span></span> là",
+        "options": {
+          "A": "<span class=\"m\">I</span>(−2; 7)",
+          "B": "<span class=\"m\">I</span>(2; −7)",
+          "C": "<span class=\"m\">I</span>(2; 7)",
+          "D": "<span class=\"m\">I</span>(7; 2)"
+        },
+        "correct": "C",
+        "hints": [
+          "Tìm hai đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số phân thức bậc nhất.",
+          "Đồ thị hàm số <span class=\"m\">y</span> = <span class=\"frac\"><span class=\"num\"><span class=\"m\">ax</span> + <span class=\"m\">b</span></span><span class=\"den\"><span class=\"m">cx</span> + <span class=\"m\">d</span></span></span> có tâm đối xứng là giao điểm của hai đường tiệm cận <span class=\"m\">x</span> = −<span class=\"frac\"><span class=\"num\"><span class=\"m\">d</span></span><span class=\"den\"><span class=\"m">c</span></span></span> và <span class=\"m\">y</span> = <span class=\"frac\"><span class=\"num\"><span class=\"m\">a</span></span><span class=\"den\"><span class=\"m">c</span></span></span>.",
+          "Tiệm cận đứng là <span class=\"m\">x</span> = 2 và tiệm cận ngang là <span class=\"m\">y</span> = 7."
+        ],
+        "explanations": {
+          "A": "Sai. Nhầm dấu hoành độ tiệm cận đứng (<span class=\"m\">x</span> − 2 = 0 ⇒ <span class=\"m\">x</span> = 2).",
+          "B": "Sai. Nhầm dấu tung độ tiệm cận ngang (<span class=\"m\">y</span> = 7).",
+          "C": "<strong>Đúng.</strong> Tiệm cận đứng <span class=\"m\">x</span> = 2 và tiệm cận ngang <span class=\"m\">y</span> = 7 giao nhau tại tâm đối xứng <span class=\"m\">I</span>(2; 7).",
+          "D": "Sai. Đảo ngược vị trí hoành độ và tung độ."
+        }
+      },
+      {
+        "id": 7,
+        "level": "Thông hiểu",
+        "stem": "Cho hình lập phương <span class=\"m\">ABCD.A'B'C'D'</span>. Tổng véc-tơ <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">AB</span></span> + <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">AD</span></span> + <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">AA'</span></span> bằng",
+        "options": {
+          "A": "<span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">AC</span></span>",
+          "B": "<span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">A'C</span></span>",
+          "C": "<span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">BD'</span></span>",
+          "D": "<span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">AC'</span></span>"
+        },
+        "correct": "D",
+        "hints": [
+          "Sử dụng quy tắc hình hộp đối với ba véc-tơ xuất phát từ cùng một đỉnh trong không gian.",
+          "Với hình hộp <span class=\"m\">ABCD.A'B'C'D'</span>, tổng ba véc-tơ cạnh xuất phát từ đỉnh <span class=\"m\">A</span> bằng véc-tơ đường chéo xuất phát từ <span class=\"m\">A</span>.",
+          "Áp dụng quy tắc hình bình hành ở đáy: <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">AB</span></span> + <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">AD</span></span> = <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">AC</span></span>, sau đó cộng tiếp với <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">AA'</span></span> = <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">CC'</span></span>."
+        ],
+        "explanations": {
+          "A": "Sai. <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">AC</span></span> chỉ là tổng của <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">AB</span></span> + <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">AD</span></span>.",
+          "B": "Sai. Véc-tơ <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">A'C</span></span> = <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">AB</span></span> + <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">AD</span></span> − <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">AA'</span></span>.",
+          "C": "Sai. <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">BD'</span></span> xuất phát từ đỉnh <span class=\"m\">B</span>.",
+          "D": "<strong>Đúng.</strong> Theo quy tắc hình hộp, tổng của ba véc-tơ xuất phát từ đỉnh <span class=\"m\">A</span> là <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">AB</span></span> + <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">AD</span></span> + <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">AA'</span></span> = <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">AC'</span></span>.<div class=\"svg-fig-wrap\"><svg viewBox=\"0 0 260 205\" width=\"245\" height=\"194\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"arrRed\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"#dc2626\"/></marker></defs><g stroke=\"#0f172a\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"40,175 100,127 220,127\" stroke-dasharray=\"5,4\"/><line x1=\"100\" y1=\"127\" x2=\"100\" y2=\"27\" stroke-dasharray=\"5,4\"/><polyline points=\"40,175 160,175 220,127\"/><polygon points=\"40,75 160,75 220,27 100,27\"/><line x1=\"40\" y1=\"175\" x2=\"40\" y2=\"75\"/><line x1=\"160\" y1=\"175\" x2=\"160\" y2=\"75\"/><line x1=\"220\" y1=\"127\" x2=\"220\" y2=\"27\"/></g><line x1=\"40\" y1=\"175\" x2=\"217\" y2=\"29\" stroke=\"#dc2626\" stroke-width=\"2.1\" marker-end=\"url(#arrRed)\"/><g font-family=\"Times New Roman, serif\" font-size=\"15\" font-style=\"italic\" fill=\"#0f172a\"><text x=\"24\" y=\"188\">A</text><text x=\"164\" y=\"188\">B</text><text x=\"225\" y=\"132\">C</text><text x=\"82\" y=\"122\">D</text><text x=\"18\" y=\"79\">A'</text><text x=\"165\" y=\"80\">B'</text><text x=\"225\" y=\"25\">C'</text><text x=\"80\" y=\"23\">D'</text></g></svg></div>"
+        }
+      },
+      {
+        "id": 8,
+        "level": "Thông hiểu",
+        "stem": "Trong không gian <span class=\"m\">Oxyz</span>, cho hai điểm <span class=\"m\">A</span>(2; 5; 10) và <span class=\"m\">B</span>(4; 3; 14). Gọi <span class=\"m\">M</span> là trung điểm của đoạn thẳng <span class=\"m\">AB</span>. Độ dài đoạn thẳng <span class=\"m\">OM</span> bằng",
+        "options": {
+          "A": "12",
+          "B": "13",
+          "C": "<span class=\"sqrt-wrap\">√<span class=\"sqrt-rad\">169</span></span>",
+          "D": "14"
+        },
+        "correct": "B",
+        "hints": [
+          "Tìm tọa độ trung điểm <span class=\"m\">M</span> của đoạn <span class=\"m\">AB</span> rồi tính khoảng cách từ gốc <span class=\"m\">O</span>(0; 0; 0) đến <span class=\"m\">M</span>.",
+          "Tọa độ trung điểm <span class=\"m\">M</span>(<span class=\"frac\"><span class=\"num\"><span class=\"m\">x</span><sub><span class=\"m\">A</span></sub>+<span class=\"m\">x</span><sub><span class=\"m\">B</span></sub></span><span class=\"den\">2</span></span>; <span class=\"frac\"><span class=\"num\"><span class=\"m\">y</span><sub><span class=\"m\">A</span></sub>+<span class=\"m\">y</span><sub><span class=\"m\">B</span></sub></span><span class=\"den\">2</span></span>; <span class=\"frac\"><span class=\"num\"><span class=\"m\">z</span><sub><span class=\"m\">A</span></sub>+<span class=\"m\">z</span><sub><span class=\"m\">B</span></sub></span><span class=\"den\">2</span></span>) và <span class=\"m\">OM</span> = <span class=\"sqrt-wrap\">√<span class=\"sqrt-rad\"><span class=\"m\">x</span><sub><span class=\"m\">M</span></sub><sup>2</sup> + <span class=\"m\">y</span><sub><span class=\"m\">M</span></sub><sup>2</sup> + <span class=\"m\">z</span><sub><span class=\"m\">M</span></sub><sup>2</sup></span></span>.",
+          "Tính được <span class=\"m\">M</span>(3; 4; 12), sau đó tính <span class=\"sqrt-wrap\">√<span class=\"sqrt-rad\">3<sup>2</sup> + 4<sup>2</sup> + 12<sup>2</sup></span></span> và khai căn rút gọn."
+        ],
+        "explanations": {
+          "A": "Sai. Chỉ tính cao độ <span class=\"m\">z</span><sub><span class=\"m\">M</span></sub> = 12.",
+          "B": "<strong>Đúng.</strong> Trung điểm <span class=\"m\">M</span>(3; 4; 12) ⇒ <span class=\"m\">OM</span> = <span class=\"sqrt-wrap\">√<span class=\"sqrt-rad\">3<sup>2</sup> + 4<sup>2</sup> + 12<sup>2</sup></span></span> = <span class=\"sqrt-wrap\">√<span class=\"sqrt-rad\">169</span></span> = 13.",
+          "C": "Sai. Chưa rút gọn căn thức <span class=\"sqrt-wrap\">√<span class=\"sqrt-rad\">169</span></span> = 13.",
+          "D": "Sai. Tính nhầm tổng bình phương."
+        }
+      },
+      {
+        "id": 9,
+        "level": "Thông hiểu",
+        "stem": "Trong không gian <span class=\"m\">Oxyz</span>, cho hai véc-tơ <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">u</span></span> = (5; 1; −2) và <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">v</span></span> = (1; −6; 1). Tích vô hướng <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">u</span></span> · <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">v</span></span> bằng",
+        "options": {
+          "A": "1",
+          "B": "−1",
+          "C": "−3",
+          "D": "3"
+        },
+        "correct": "C",
+        "hints": [
+          "Áp dụng công thức biểu thức tọa độ của tích vô hướng hai véc-tơ trong không gian <span class=\"m\">Oxyz</span>.",
+          "<span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">u</span></span> · <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">v</span></span> = <span class=\"m\">u</span><sub>1</sub><span class=\"m\">v</span><sub>1</sub> + <span class=\"m\">u</span><sub>2</sub><span class=\"m\">v</span><sub>2</sub> + <span class=\"m\">u</span><sub>3</sub><span class=\"m\">v</span><sub>3</sub>.",
+          "Thay tọa độ vào công thức: 5 · 1 + 1 · (−6) + (−2) · 1."
+        ],
+        "explanations": {
+          "A": "Sai. Nhầm dấu số hạng cuối (−2) · 1 = −2.",
+          "B": "Sai. Cộng nhầm 5 − 6 − 2.",
+          "C": "<strong>Đúng.</strong> <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">u</span></span> · <span class=\"vec\"><span class=\"vec-arrow\">→</span><span class=\"m">v</span></span> = 5 · 1 + 1 · (−6) + (−2) · 1 = 5 − 6 − 2 = −3.",
+          "D": "Sai. Nhầm dấu kết quả."
+        }
+      },
+      {
+        "id": 10,
+        "level": "Thông hiểu",
+        "stem": "Trong không gian <span class=\"m\">Oxyz</span>, cho điểm <span class=\"m\">M</span>(−4; 5; 3). Khoảng cách từ điểm <span class=\"m\">M</span> đến mặt phẳng tọa độ (<span class=\"m\">Oyz</span>) bằng",
+        "options": {
+          "A": "3",
+          "B": "4",
+          "C": "5",
+          "D": "<span class=\"sqrt-wrap\">√<span class=\"sqrt-rad\">34</span></span>"
+        },
+        "correct": "B",
+        "hints": [
+          "Xác định hình chiếu vuông góc <span class=\"m\">H</span> của điểm <span class=\"m\">M</span> trên mặt phẳng (<span class=\"m\">Oyz</span>) và tính độ dài đoạn <span class=\"m\">MH</span>.",
+          "Khoảng cách từ điểm <span class=\"m\">M</span>(<span class=\"m\">x</span><sub>0</sub>; <span class=\"m\">y</span><sub>0</sub>; <span class=\"m\">z</span><sub>0</sub>) đến mặt phẳng (<span class=\"m\">Oyz</span>) là <span class=\"m\">d</span>(<span class=\"m\">M</span>, (<span class=\"m\">Oyz</span>)) = |<span class=\"m\">x</span><sub>0</sub>|.",
+          "Điểm <span class=\"m\">M</span>(−4; 5; 3) có hoành độ <span class=\"m\">x</span><sub>0</sub> = −4, lấy giá trị tuyệt đối |−4|."
+        ],
+        "explanations": {
+          "A": "Sai. 3 là khoảng cách từ <span class=\"m\">M</span> đến mặt phẳng (<span class=\"m\">Oxy</span>).",
+          "B": "<strong>Đúng.</strong> Hình chiếu vuông góc của <span class=\"m\">M</span>(−4; 5; 3) trên (<span class=\"m\">Oyz</span>) là <span class=\"m\">H</span>(0; 5; 3) ⇒ <span class=\"m\">d</span>(<span class=\"m\">M</span>, (<span class=\"m\">Oyz</span>)) = |−4| = 4.",
+          "C": "Sai. 5 là khoảng cách từ <span class=\"m\">M</span> đến mặt phẳng (<span class=\"m\">Oxz</span>).",
+          "D": "Sai. <span class=\"sqrt-wrap\">√<span class=\"sqrt-rad\">34</span></span> = <span class=\"sqrt-wrap\">√<span class=\"sqrt-rad\">5<sup>2</sup> + 3<sup>2</sup></span></span> là khoảng cách từ <span class=\"m\">M</span> đến trục <span class=\"m\">Ox</span>."
+        }
+      },
+      {
+        "id": 11,
+        "level": "Thông hiểu",
+        "stem": "Khảo sát số tiền tiết kiệm hàng tháng (triệu đồng) của 50 hộ gia đình thu được bảng số liệu ghép nhóm sau:<table class=\"data-tbl\"><tr><th>Số tiền (triệu đồng)</th><td>[30; 35)</td><td>[35; 40)</td><td>[40; 45)</td><td>[45; 50)</td><td>[50; 60)</td></tr><tr><th>Số hộ gia đình</th><td>5</td><td>10</td><td>20</td><td>10</td><td>5</td></tr></table>Khoảng biến thiên <span class=\"m\">R</span> của mẫu số liệu ghép nhóm trên là",
+        "options": {
+          "A": "25",
+          "B": "30",
+          "C": "20",
+          "D": "35"
+        },
+        "correct": "B",
+        "hints": [
+          "Lấy đầu mút phải của nhóm cuối cùng trừ đi đầu mút trái của nhóm đầu tiên.",
+          "Khoảng biến thiên <span class=\"m\">R</span> = <span class=\"m\">x</span><sub><span class=\"m\">m</span></sub> − <span class=\"m\">x</span><sub>1</sub>.",
+          "Nhóm đầu tiên là [30; 35) có đầu mút trái 30; nhóm cuối cùng là [50; 60) có đầu mút phải 60."
+        ],
+        "explanations": {
+          "A": "Sai. Tính nhầm đầu mút phải nhóm cuối là 55.",
+          "B": "<strong>Đúng.</strong> Khoảng biến thiên của mẫu số liệu ghép nhóm là <span class=\"m\">R</span> = 60 − 30 = 30 (triệu đồng).",
+          "C": "Sai. Lấy hiệu hai giá trị đại diện 55 − 32,5 hoặc nhầm nhóm.",
+          "D": "Sai. Tính nhầm 60 − 25 = 35."
+        }
+      },
+      {
+        "id": 12,
+        "level": "Thông hiểu",
+        "stem": "Khảo sát thời gian tự làm bài tập ở nhà của học sinh hai lớp 12A và 12B thu được cùng số trung bình <span class=\"m\">x̄</span> = 60 phút. Độ lệch chuẩn tương ứng là <span class=\"m\">s</span><sub>A</sub> = 1,8 phút và <span class=\"m\">s</span><sub>B</sub> = 3,5 phút. Khẳng định nào sau đây là <strong>đúng</strong>?",
+        "options": {
+          "A": "Học sinh lớp 12A có thời gian làm bài đồng đều hơn lớp 12B",
+          "B": "Học sinh lớp 12B có thời gian làm bài đồng đều hơn lớp 12A",
+          "C": "Độ đồng đều về thời gian làm bài của hai lớp là như nhau",
+          "D": "Không thể so sánh độ đồng đều về thời gian làm bài của hai lớp"
+        },
+        "correct": "A",
+        "hints": [
+          "So sánh hai giá trị độ lệch chuẩn <span class=\"m\">s</span><sub>A</sub> và <span class=\"m\">s</span><sub>B</sub> để đánh giá mức độ phân tán quanh số trung bình.",
+          "Độ lệch chuẩn càng nhỏ thì mức độ biến động (phân tán) của dữ liệu càng ít, tức là tính đồng đều càng cao.",
+          "So sánh <span class=\"m\">s</span><sub>A</sub> = 1,8 phút và <span class=\"m\">s</span><sub>B</sub> = 3,5 phút rồi rút ra kết luận."
+        ],
+        "explanations": {
+          "A": "<strong>Đúng.</strong> Vì <span class=\"m\">s</span><sub>A</sub> = 1,8 &lt; <span class=\"m\">s</span><sub>B</sub> = 3,5 nên thời gian tự làm bài của học sinh lớp 12A ít phân tán hơn (đồng đều hơn) lớp 12B.",
+          "B": "Sai. <span class=\"m\">s</span><sub>B</sub> lớn hơn nên dữ liệu lớp 12B phân tán mạnh hơn.",
+          "C": "Sai. Hai độ lệch chuẩn khác nhau nên độ đồng đều khác nhau.",
+          "D": "Sai. Hai mẫu có cùng đơn vị đo và cùng số trung bình nên so sánh trực tiếp qua độ lệch chuẩn."
+        }
+      }
+    ],
+    "PART2": [
+      {
+        "id": 1,
+        "level": "Thông hiểu",
+        "stem": "Một xưởng sản xuất thiết bị bán mỗi trăm sản phẩm với giá <span class=\"m\">p</span>(<span class=\"m\">x</span>) = 90 − <span class=\"m\">x</span> (triệu đồng). Chi phí tổng cộng để sản xuất <span class=\"m\">x</span> (trăm sản phẩm) được cho bởi <span class=\"m\">C</span>(<span class=\"m\">x</span>) = <span class=\"m\">x</span><sup>3</sup> − 6<span class=\"m\">x</span><sup>2</sup> + 51<span class=\"m\">x</span> + 60 (triệu đồng) với 0 &lt; <span class=\"m\">x</span> ≤ 6.",
+        "hints": [
+          "Lập hàm doanh thu <span class=\"m\">R</span>(<span class=\"m\">x</span>) = <span class=\"m\">x</span> · <span class=\"m\">p</span>(<span class=\"m\">x</span>), từ đó suy ra hàm lợi nhuận <span class=\"m\">P</span>(<span class=\"m\">x</span>) = <span class=\"m\">R</span>(<span class=\"m\">x</span>) − <span class=\"m\">C</span>(<span class=\"m\">x</span>) và tìm điểm cực trị của <span class=\"m\">P</span>(<span class=\"m\">x</span>).",
+          "Lợi nhuận tăng khi <span class=\"m\">P'</span>(<span class=\"m\">x</span>) &gt; 0 và đạt cực đại tại điểm <span class=\"m\">x</span> thỏa mãn <span class=\"m\">P'</span>(<span class=\"m\">x</span>) = 0.",
+          "Thay <span class=\"m\">x</span> = 2 vào <span class=\"m\">C</span>(<span class=\"m\">x</span>); lập <span class=\"m\">P</span>(<span class=\"m\">x</span>) = −<span class=\"m\">x</span><sup>3</sup> + 5<span class=\"m\">x</span><sup>2</sup> + 39<span class=\"m\">x</span> − 60; giải <span class=\"m\">P'</span>(<span class=\"m\">x</span>) = −3<span class=\"m\">x</span><sup>2</sup> + 10<span class=\"m\">x</span> + 39 = 0 trên (0; 6]."
+        ],
+        "items": [
+          {
+            "key": "a",
+            "text": "Tại mức sản xuất <span class=\"m\">x</span> = 2 (trăm sản phẩm), tổng chi phí sản xuất của xưởng là 146 triệu đồng.",
+            "ans": true,
+            "exp": "Thay <span class=\"m\">x</span> =
